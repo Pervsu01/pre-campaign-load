@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pre-Campaign Load</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="card form-card">
+        <header class="card-header">
+          <h1>Define a campaign</h1>
+          <p>Pre-campaign load setup powered by Magic Spreadsheet.</p>
+        </header>
+
+        <div class="grid two-up">
+          <label class="field">
+            <span>Campaign name *</span>
+            <input type="text" placeholder="Campaign name" />
+          </label>
+          <label class="field">
+            <span>Description (optional)</span>
+            <input type="text" placeholder="Description" />
+          </label>
+        </div>
+
+        <div class="grid campaign-meta">
+          <label class="field">
+            <span>Campaign group *</span>
+            <input type="text" placeholder="Campaign group" />
+            <small>Pick an existing group or type a new one.</small>
+          </label>
+          <label class="field">
+            <span>State *</span>
+            <select>
+              <option value="">Select state</option>
+              <option>CT</option>
+              <option>CA</option>
+              <option>NY</option>
+              <option>TX</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Year</span>
+            <select>
+              <option>2026</option>
+              <option>2027</option>
+              <option>2028</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="frequency">
+          <p>Frequency</p>
+          <div class="radio-row">
+            <label><input type="radio" name="frequency" checked /> Annual (1x/yr)</label>
+            <label><input type="radio" name="frequency" /> Semi-Annual (2x/yr)</label>
+            <label><input type="radio" name="frequency" /> 3 Times/year (3x/yr)</label>
+            <label><input type="radio" name="frequency" /> Quarterly (4x/yr)</label>
+          </div>
+        </div>
+
+        <div class="grid two-up">
+          <label class="field">
+            <span>Start date *</span>
+            <input type="date" value="2026-01-01" />
+          </label>
+          <label class="field">
+            <span>End date *</span>
+            <input type="date" value="2026-12-31" />
+          </label>
+        </div>
+
+        <section class="sheet-wrap">
+          <div class="sheet-title">
+            <h2>Magic Spreadsheet</h2>
+            <p>Paste provider IDs in the first column, then adjust metadata inline.</p>
+          </div>
+
+          <div class="sheet-toolbar">
+            <button data-sample="10">Sample 10</button>
+            <button data-sample="100">Sample 100</button>
+            <button data-sample="1003">Sample 1003</button>
+            <button id="clearSheet" class="ghost">Clear</button>
+          </div>
+
+          <div class="sheet-container" role="region" aria-label="Magic Spreadsheet grid">
+            <table id="magicSheet">
+              <thead>
+                <tr>
+                  <th>Provider ID</th>
+                  <th>Period Cap</th>
+                  <th>Rule Tag</th>
+                  <th>Active</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <div class="sheet-actions">
+            <button id="addRow">Add Row</button>
+            <button id="removeRow" class="ghost">Remove Last Row</button>
+            <p><span id="rowCount">0</span> provider IDs detected.</p>
+          </div>
+        </section>
+
+        <section class="rule-set">
+          <div class="rule-head">
+            <span>Rule set</span>
+            <div class="line"></div>
+          </div>
+
+          <label class="field">
+            <span>Rules</span>
+            <select>
+              <option>Volume Target</option>
+              <option>Exclude PIDs</option>
+              <option>Custom Rule</option>
+            </select>
+          </label>
+
+          <div class="grid rule-controls">
+            <label class="field">
+              <span>Volume Target (per period) *</span>
+              <input type="number" min="1" value="3" />
+              <small>Caps the number of providers contacted in each period.</small>
+            </label>
+            <div class="submit-wrap">
+              <button class="primary">Create Campaign</button>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="card preview-card">
+        <header>
+          <h2>Campaign Preview</h2>
+          <div class="chips">
+            <span>Annual (1x/yr)</span>
+            <span class="accent">CT HCO</span>
+            <span>CT</span>
+            <span>FY 2026</span>
+          </div>
+        </header>
+
+        <div class="preview-grid">
+          <div><p>Group</p><strong>CT HCO</strong></div>
+          <div><p>State</p><strong>CT</strong></div>
+          <div><p>Year</p><strong>2026</strong></div>
+          <div><p>Frequency</p><strong>Annual (1x/yr)</strong></div>
+          <div><p>Start</p><strong>2026-01-01</strong></div>
+          <div><p>End</p><strong>2026-12-31</strong></div>
+          <div><p>Providers</p><strong id="previewProviders">0</strong></div>
+          <div><p>Created</p><strong>6/10/2026, 12:09 PM</strong></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
